@@ -339,6 +339,9 @@ p { margin: 0 0 1rem; }
 .person .portrait { flex: 0 0 240px; }
 .person .portrait img { border-radius: var(--border-radius-image); }
 .person .bio { flex: 1 1 380px; }
+.about-host { margin-top: 48px; }
+.about-host h3 { margin-bottom: 24px; }
+.about-host .portrait a { display: block; line-height: 0; }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--footer-bg-color); border-top: 1px solid var(--border-color); padding: 48px 0 24px; }
