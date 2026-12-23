@@ -1,0 +1,209 @@
+/* Shared look for every episode simulation (layout: sim).
+ *
+ * Simulations must not add their own stylesheets: if a page needs something
+ * new, add it here so all of them stay alike. Page skeleton: SIMULATIONS.md.
+ *
+ * Series colors are the dataviz reference palette, validated on the site
+ * surface (#fffefe). Slots 2-5 are under 3:1 contrast, which is why every
+ * chart ships a legend/end labels and a "Show the numbers" table. Use slots
+ * in order; never pick colors by hand.
+ */
+
+.sim-page,
+.sim-cards {
+  --sim-series-1: #257de0;  /* blue */
+  --sim-series-2: #f47230;  /* orange */
+  --sim-series-3: #00b894;  /* aqua */
+  --sim-series-4: #f2a600;  /* yellow */
+  --sim-series-5: #ee7fac;  /* magenta */
+  --sim-series-6: #008a17;  /* green */
+  --sim-surface: var(--card-bg-color);
+  --sim-ink: var(--text-color);
+  --sim-ink-light: var(--text-light-color);
+  --sim-grid: rgba(43, 43, 44, 0.08);
+}
+
+/* ---------- header ---------- */
+.sim-kicker {
+  margin: 0 0 8px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sim-kicker a { color: var(--accent-3-color); text-decoration: none; }
+.sim-header .subtitle { max-width: 720px; margin: 0 auto; }
+.sim-page { padding-top: 24px; }
+
+/* ---------- intro ---------- */
+.sim-episode { font-size: 15px; color: var(--text-light-color); margin-bottom: 8px; }
+.sim-lead { max-width: 760px; font-size: 20px; line-height: 1.5; margin-bottom: 32px; }
+
+/* ---------- controls + output ---------- */
+.sim {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; } }
+
+.sim-controls {
+  background: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--card-shadow-style);
+  padding: 20px;
+}
+@media (min-width: 901px) { .sim-controls { position: sticky; top: 16px; } }
+
+.sim-group + .sim-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color); }
+.sim-group h3 {
+  font-size: 14px; letter-spacing: 0.04em; margin: 0 0 12px;
+}
+.sim-control { display: block; margin-bottom: 14px; }
+.sim-control:last-child { margin-bottom: 0; }
+.sim-control-label {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-size: 15px; margin-bottom: 4px;
+}
+.sim-control-label output { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sim-control-hint { display: block; font-size: 13px; color: var(--text-light-color); margin-top: 2px; }
+.sim-control input[type="range"] { width: 100%; accent-color: var(--accent-3-color); margin: 4px 0 0; }
+.sim-control select {
+  width: 100%; padding: 8px 10px; font: inherit; font-size: 15px;
+  background: var(--input-bg-color); border: 1px solid var(--input-border-color); border-radius: 6px;
+}
+.sim-control--check { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.sim-control--check input { accent-color: var(--accent-3-color); width: 18px; height: 18px; }
+
+.sim-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.sim-presets .btn, .sim-reset { padding: 6px 14px; font-size: 14px; }
+.sim-actions { margin-top: 20px; }
+
+/* ---------- headline numbers ---------- */
+.sim-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.sim-stat {
+  background: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-card);
+  padding: 14px 16px;
+}
+.sim-stat-value {
+  display: block; font-family: var(--heading-font); font-size: 28px; line-height: 1.15;
+  font-variant-numeric: tabular-nums; color: var(--text-color);
+}
+.sim-stat-label { display: block; font-size: 14px; color: var(--text-light-color); margin-top: 4px; }
+
+/* ---------- charts ---------- */
+.sim-chart {
+  margin: 0 0 20px;
+  background: var(--sim-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--card-shadow-style);
+  padding: 16px 16px 12px;
+}
+.sim-chart figcaption {
+  font-family: var(--heading-font); font-weight: var(--heading-font-weight);
+  font-size: 17px; text-transform: uppercase; margin-bottom: 8px;
+}
+.sim-chart-note { font-size: 13px; color: var(--text-light-color); margin: -4px 0 8px; }
+.sim-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin-bottom: 6px; }
+.sim-legend[hidden] { display: none; }
+.sim-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.sim-swatch { display: inline-block; flex: none; background: var(--swatch); }
+.sim-swatch--line { width: 16px; height: 3px; border-radius: 2px; }
+.sim-swatch--dashed { width: 16px; height: 0; border-top: 3px dashed var(--swatch); background: none; }
+.sim-swatch--bar { width: 12px; height: 12px; border-radius: 3px; }
+.sim-plot { position: relative; }
+.sim-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sim-axis-text, .sim-end-label { font-family: var(--body-font); font-size: 12px; }
+.sim-axis-title { font-family: var(--body-font); font-size: 12px; font-weight: 700; }
+.sim-ref-text { font-family: var(--body-font); font-size: 12px; }
+
+.sim-tooltip {
+  position: absolute; z-index: 5; pointer-events: none;
+  min-width: 140px; max-width: 260px;
+  background: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  padding: 8px 10px; font-size: 13px; line-height: 1.4;
+}
+.sim-tooltip strong { display: block; margin-bottom: 2px; }
+.sim-tooltip-row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+.sim-table { margin-top: 8px; font-size: 14px; }
+.sim-table summary { cursor: pointer; color: var(--text-light-color); }
+.sim-table-scroll { overflow-x: auto; max-height: 320px; overflow-y: auto; margin-top: 8px; }
+.sim-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sim-table th, .sim-table td { padding: 4px 8px; border-bottom: 1px solid var(--border-color); text-align: right; white-space: nowrap; }
+.sim-table th:first-child { text-align: left; }
+.sim-table thead th { position: sticky; top: 0; background: var(--sim-surface); }
+
+/* ---------- takeaway ---------- */
+.sim-takeaway {
+  margin: 0 0 20px; padding: 14px 18px;
+  background: var(--primary-light-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: 0 8px 8px 0;
+  font-size: 17px;
+}
+.sim-takeaway:empty { display: none; }
+
+/* ---------- the problem (background) + how this model works ---------- */
+.sim-background,
+.sim-explainer {
+  max-width: 760px; margin-top: 56px; padding-top: 40px;
+  border-top: 1px solid var(--border-color);
+}
+.sim-background h2,
+.sim-explainer h2 { font-size: clamp(26px, 4vw, 32px); margin-bottom: 16px; }
+.sim-background h3,
+.sim-explainer h3 { font-size: 18px; margin: 28px 0 10px; }
+.sim-background ul, .sim-background ol,
+.sim-explainer ul, .sim-explainer ol { padding-left: 1.2em; }
+.sim-background li,
+.sim-explainer li { margin-bottom: 6px; }
+.sim-figures {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin: 20px 0; padding: 0; list-style: none;
+}
+.sim-figures li {
+  margin: 0; padding: 14px 16px;
+  background: var(--primary-light-color);
+  border-radius: var(--border-radius-card);
+  font-size: 14px; color: var(--text-light-color);
+}
+.sim-figures strong {
+  display: block; font-family: var(--heading-font); font-weight: var(--heading-font-weight);
+  font-size: 24px; line-height: 1.15; color: var(--text-color); margin-bottom: 4px;
+}
+.sim-math {
+  background: var(--bg-component-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px; margin: 0 0 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.6;
+  overflow-x: auto; white-space: pre;
+}
+.sim-disclaimer { font-size: 14px; color: var(--text-light-color); max-width: 760px; margin-top: 24px; }
+
+/* ---------- /simulations/ index ---------- */
+.sim-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px; list-style: none; padding: 0; margin: 0;
+}
+.sim-card {
+  display: flex; flex-direction: column; gap: 6px; height: 100%;
+  padding: 20px; text-decoration: none; color: var(--text-color);
+  background: var(--card-bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--card-shadow-style);
+}
+.sim-card:hover { border-color: var(--primary-color); color: var(--text-color); }
+.sim-card-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-3-color); }
+.sim-card strong { font-family: var(--heading-font); font-weight: var(--heading-font-weight); font-size: 21px; line-height: 1.2; }
+.sim-card span:last-child { font-size: 15px; color: var(--text-light-color); }

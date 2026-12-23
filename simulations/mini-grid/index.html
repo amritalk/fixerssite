@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a Village Mini-Grid | The Fixers Podcast</title>
+<meta name="description" content="An interactive model of a solar mini-grid for a rural village: panels, batteries, homes and a daytime grain mill, hour by hour, and whether the grid pays for itself. Based on The Fixers Podcast episode with Juan Garcia Montes of the +SOL Mini-Grid Initiative in Mozambique.">
+<link rel="canonical" href="https://www.thefixerspodcast.com/simulations/mini-grid/">
+
+<meta property="og:site_name" content="The Fixers Podcast">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Design a Village Mini-Grid">
+<meta property="og:description" content="An interactive model of a solar mini-grid for a rural village: panels, batteries, homes and a daytime grain mill, hour by hour, and whether the grid pays for itself. Based on The Fixers Podcast episode with Juan Garcia Montes of the +SOL Mini-Grid Initiative in Mozambique.">
+<meta property="og:url" content="https://www.thefixerspodcast.com/simulations/mini-grid/">
+<meta property="og:image" content="https://www.thefixerspodcast.com/assets/img/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="alternate" type="application/rss+xml" title="The Fixers Podcast" href="https://anchor.fm/s/103eea530/podcast/rss">
+<link rel="icon" href="/assets/img/cover.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/yeseva-one-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/quattrocento-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/sims.css">
+<script src="/assets/js/sims.js" defer></script>
+<script type="application/ld+json">{&#34;@context&#34;: &#34;https://schema.org&#34;, &#34;@type&#34;: &#34;PodcastSeries&#34;, &#34;name&#34;: &#34;The Fixers Podcast&#34;, &#34;url&#34;: &#34;https://www.thefixerspodcast.com/&#34;, &#34;description&#34;: &#34;Fixers is a podcast about real people solving real problems. Hosted by high schooler Amrita Kumar, each episode features entrepreneurs, inventors, and changemakers tackling challenges around the world\u2014from cleaning up oceans to empowering farmers. With curiosity and a drive to understand how things actually get fixed, Amrita digs into what these fixers do, how they do it, and what we can learn from their work. Fixers is for anyone who believes the world&#39;s biggest problems are worth solving\u2014and wants to know where to start.&#34;, &#34;image&#34;: &#34;https://www.thefixerspodcast.com/assets/img/cover.jpg&#34;, &#34;webFeed&#34;: &#34;https://anchor.fm/s/103eea530/podcast/rss&#34;, &#34;author&#34;: {&#34;@type&#34;: &#34;Person&#34;, &#34;name&#34;: &#34;Amrita Kumar&#34;}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="announcement"><a href="/climaction/">See photos and coverage from Climaction 2026 →</a></div>
+
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="/">
+      <img src="/assets/img/cover.jpg" alt="" width="40" height="40" class="brand-logo">
+      <span>The Fixers Podcast</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li class="">
+          <a href="/" >Home</a>
+        </li>
+        <li class="has-dropdown">
+          <a href="/episodes/" >Episodes</a>
+          <ul class="dropdown">
+            <li><a href="/categories/society-culture/">Society &amp; Culture <span class="count">2</span></a></li>
+            <li><a href="/categories/trailer/">Trailer <span class="count">1</span></a></li>
+            <li><a href="/categories/solar-energy/">Solar Energy <span class="count">2</span></a></li>
+            <li><a href="/categories/sustainable-agriculture/">Sustainable Agriculture <span class="count">2</span></a></li>
+            <li><a href="/categories/climate-change/">Climate Change <span class="count">8</span></a></li>
+            <li><a href="/episodes/">All Episodes <span class="count">10</span></a></li>
+          </ul>
+        </li>
+        <li class="">
+          <a href="/blog/" >Blog</a>
+        </li>
+        <li class="">
+          <a href="/simulations/" >Simulations</a>
+        </li>
+        <li class="">
+          <a href="/crossword/" >Crossword</a>
+        </li>
+        <li class="">
+          <a href="/climaction/" >Events</a>
+        </li>
+        <li class="">
+          <a href="/about/" >About</a>
+        </li>
+        <li class="">
+          <a href="/contact/" >Contact</a>
+        </li>
+        <li class="has-dropdown">
+          <a href="/reviews/" >Reviews</a>
+          <ul class="dropdown">
+            <li><a href="/reviews/">All Reviews</a></li>
+            <li><a href="/rate/">Rate Show</a></li>
+            <li><a href="https://podcasts.apple.com/us/podcast/id1812252353?mt=2&amp;ls=1" rel="noopener" target="_blank">Rate on Apple Podcasts</a></li>
+            <li><a href="https://open.spotify.com/show/3FTwY0nTnInJuFoN2cigcM" rel="noopener" target="_blank">Rate on Spotify</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-cta has-dropdown">
+      <a class="btn" href="/follow/">Follow</a>
+      <ul class="dropdown">
+        <li><a href="https://podcasts.apple.com/us/podcast/id1812252353?mt=2&amp;ls=1" rel="noopener" target="_blank">Apple Podcasts</a></li>
+        <li><a href="https://open.spotify.com/show/3FTwY0nTnInJuFoN2cigcM" rel="noopener" target="_blank">Spotify</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="container page-header sim-header">
+  <p class="sim-kicker"><a href="/simulations/">Simulations</a></p>
+  <h1>Design a Village Mini-Grid</h1>
+<p class="subtitle">Size a solar mini-grid that keeps the lights on and pays for itself</p></div>
+<section class="section sim-page">
+  <div class="container">
+    <p class="sim-episode">Based on the episode
+<a href="/beyond-the-grid-juan-garcia-montes-on-bringing-solar-to-rural-africa/">Beyond the
+Grid: Juan Garcia Montes on Bringing Solar to Rural Africa</a>.</p>
+
+<p class="sim-lead">A mini-grid is a small power system for one village: solar panels,
+a bank of batteries and a set of wires to homes and shops. Families mostly want power
+after dark, when the sun is gone. Can you design one that keeps the lights on and still
+pays its bills?</p>
+
+<div class="sim">
+  <form class="sim-controls" aria-label="Model inputs" onsubmit="return false">
+    <div class="sim-presets">
+      <button type="button" class="btn btn--ghost" data-preset='{"households": 150, "millKw": 0, "solarKw": 15, "batteryKwh": 60}'>Homes only</button>
+      <button type="button" class="btn btn--ghost" data-preset='{"households": 150, "millKw": 8, "solarKw": 35, "batteryKwh": 60}'>Add a grain mill</button>
+      <button type="button" class="btn btn--ghost" data-preset='{"households": 300, "millKw": 15, "solarKw": 60, "batteryKwh": 120}'>Busy market town</button>
+    </div>
+
+    <div class="sim-group">
+      <h3>The village</h3>
+      <label class="sim-control">
+        <span class="sim-control-label">Homes connected <output data-for="households"></output></span>
+        <input type="range" name="households" min="20" max="500" step="10" value="150">
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Power each home uses <output data-for="kwhPerHousehold"></output></span>
+        <input type="range" name="kwhPerHousehold" min="0.1" max="1.5" step="0.05" value="0.25" data-suffix=" kWh/day" data-decimals="2">
+        <span class="sim-control-hint">0.1 is lights and a phone; 0.25 adds a radio and TV; 1 or more runs a fridge.</span>
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Daytime business load <output data-for="millKw"></output></span>
+        <input type="range" name="millKw" min="0" max="20" step="1" value="8" data-suffix=" kW">
+        <span class="sim-control-hint">A grain mill, welding shop or water pump running 8 a.m. to 4 p.m.</span>
+      </label>
+    </div>
+
+    <div class="sim-group">
+      <h3>The grid</h3>
+      <label class="sim-control">
+        <span class="sim-control-label">Solar panels <output data-for="solarKw"></output></span>
+        <input type="range" name="solarKw" min="0" max="120" step="5" value="35" data-suffix=" kW">
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Battery size <output data-for="batteryKwh"></output></span>
+        <input type="range" name="batteryKwh" min="0" max="300" step="10" value="60" data-suffix=" kWh">
+        <span class="sim-control-hint">Stores midday sun for the evening.</span>
+      </label>
+    </div>
+
+    <div class="sim-group">
+      <h3>The money</h3>
+      <label class="sim-control">
+        <span class="sim-control-label">Price per kWh <output data-for="tariff"></output></span>
+        <input type="range" name="tariff" min="0.1" max="1" step="0.05" value="0.5" data-prefix="$" data-decimals="2">
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Grant toward building it <output data-for="grant"></output></span>
+        <input type="range" name="grant" min="0" max="80" step="5" value="40" data-suffix="%">
+        <span class="sim-control-hint">Share of the build cost paid by donors or government.</span>
+      </label>
+    </div>
+
+    <div class="sim-actions"><button type="button" class="btn btn--ghost sim-reset">Reset</button></div>
+  </form>
+
+  <div class="sim-output">
+    <div class="sim-stats">
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="met">–</span><span class="sim-stat-label">of demand met</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="cost">–</span><span class="sim-stat-label">cost to supply 1 kWh</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="profit">–</span><span class="sim-stat-label">operator profit a year</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="payback">–</span><span class="sim-stat-label">to pay back its share</span></div>
+    </div>
+
+    <p class="sim-takeaway" data-takeaway aria-live="polite"></p>
+
+    <figure class="sim-chart" id="chart-main">
+      <figcaption>A typical day: where each hour's power comes from</figcaption>
+      <p class="sim-chart-note">The colored layers add up to the village's demand. The dashed line is what the panels could make.</p>
+    </figure>
+
+    <figure class="sim-chart" id="chart-money">
+      <figcaption>A typical year: money in and money out</figcaption>
+      <p class="sim-chart-note">Building costs are spread over the years the equipment lasts.</p>
+    </figure>
+  </div>
+</div>
+
+<section class="sim-background">
+  <h2>The problem</h2>
+  <p>Most people without electricity live in rural villages far from the national power
+  grid. Stringing power lines out to small, scattered communities can cost more than the
+  electricity will ever earn back, so many places wait decades. Without power, homes rely
+  on kerosene and candles, clinics cannot keep vaccines cold, and small businesses cannot
+  run machines.</p>
+  <ul class="sim-figures">
+    <li><strong>600 million</strong> people in sub-Saharan Africa without electricity in 2023 (<a href="https://www.iea.org/commentaries/access-to-electricity-improves-slightly-in-2023-but-still-far-from-the-pace-needed-to-meet-sdg7">IEA</a>)</li>
+    <li><strong>380 million</strong> Africans who could be powered by solar mini-grids by 2030 (<a href="https://www.worldbank.org/en/news/press-release/2023/02/26/solar-mini-grids-could-sustainably-power-380-million-people-in-afe-africa-by-2030-if-action-is-taken-now">World Bank</a>)</li>
+    <li><strong>$0.55 → $0.38</strong> cost per kWh of the best solar mini-grids, 2018 to 2021 (<a href="https://esmap.org/sites/default/files/esmap-files/InfographicsPullUpBanner_092722.pdf">ESMAP</a>)</li>
+  </ul>
+  <p>Mini-grids fill the gap, but they are hard to make pay. Village households use little
+  power, and mostly in the evening, after the sun has set, so every evening kilowatt-hour
+  has to go through an expensive battery. Meanwhile the panels make most of their power at
+  midday, when few people are home to use it. Building the wires and meters for each home
+  costs about the same whether that home uses a lot of power or a little.</p>
+  <p>Juan Garcia Montes manages the +SOL Mini-Grid Initiative in Mozambique, run by
+  <a href="https://snv.org/project/mozambique-off-grid-electrification-accelerator">SNV</a>
+  with funding from Sweden, which supports companies building mini-grids with grants paid
+  as they deliver results. In the episode Juan stresses understanding the demand side:
+  how people actually live and what they need power for, including the businesses that
+  can grow once electricity arrives.</p>
+</section>
+
+<section class="sim-explainer">
+  <h2>How this model works</h2>
+  <p>The model walks through one typical day, hour by hour. Each hour it adds up what the
+  homes and the daytime business want, sends solar power straight to them first, stores
+  any leftover sun in the battery, and draws on the battery when the sun is not enough.
+  Whatever the battery cannot cover is unmet demand, which means a blackout. It repeats the
+  day a few times so the battery settles into a daily rhythm, then multiplies by 365 to
+  get a year of sales and compares that with a year of costs.</p>
+
+  <h3>The math</h3>
+  <div class="sim-math">solar each hour = panel kW × 4.4 kWh/day × (share of the day's sun that hour)
+used directly    = smaller of (demand, solar)
+from battery     = smaller of (what's left, battery charge above 20%)
+unmet            = demand − used directly − from battery
+
+yearly revenue = energy delivered per day × 365 × price per kWh
+yearly cost    = equipment cost × (1 − grant) × capital recovery factor + 3% upkeep
+cost per kWh   = yearly cost ÷ energy delivered per year</div>
+  <p>The capital recovery factor turns a one-time building cost into an equal yearly
+  payment, like a mortgage, using a 10% interest rate over 20 years for panels and wires
+  and 10 years for batteries. "Payback" is how many years of sales, after upkeep, it takes
+  to earn back the part of the build cost the operator paid.</p>
+
+  <h3>Assumptions</h3>
+  <ul>
+    <li>Each kW of panels makes about 4.4 kWh a day: roughly 5.5 kWh of sunshine per
+    square meter per day, typical of sunny southern Africa, times 80% for dust, heat and
+    wiring losses (rough estimate). Sun follows a smooth curve from 6 a.m. to 6 p.m.</li>
+    <li>Homes use 0.25 kWh a day, enough for lights, phone charging, a radio and a small TV,
+    with most of it between 6 and 10 p.m. Both the amount and the daily pattern are rough
+    estimates.</li>
+    <li>The battery is about 90% efficient over a full charge and discharge and is never
+    run below 20%, to make it last (rough estimates).</li>
+    <li>Building costs are $1,000 per kW of panels, $400 per kWh of batteries and $700 per
+    home for wires, meters and the powerhouse (rough estimates). For the default village
+    that is about $1,000 per connection, at the low end of the $1,000–2,100 per connection
+    reported for mini-grids
+    (<a href="https://www.powerforall.org/application/files/8915/6707/2339/RS__US220_billion_needed_to_build_mini-grids_for_half_a_billion_people3.pdf">Power for All, summarizing World Bank research</a>).
+    Programs in sub-Saharan Africa have budgeted anywhere from $348 to $2,500 per connection
+    (<a href="https://energyaccess.duke.edu/wp-content/uploads/2020/12/Lessons-for-Modernizing-Energy-Access-Finance-Part-2.pdf">Duke University Energy Access Project</a>).</li>
+    <li>Upkeep, staff and fee collection cost 3% of the build cost each year (rough
+    estimate).</li>
+    <li>A grant covers 40% of the build cost. Programs like +SOL pay grants to mini-grid
+    companies as they connect customers
+    (<a href="https://snv.org/project/mozambique-off-grid-electrification-accelerator">SNV</a>);
+    the 40% is a rough estimate.</li>
+    <li>The price is $0.50 per kWh, a little above what the best solar mini-grids cost to
+    run in 2018–2021
+    (<a href="https://esmap.org/sites/default/files/esmap-files/InfographicsPullUpBanner_092722.pdf">ESMAP</a>).</li>
+  </ul>
+
+  <h3>What it leaves out</h3>
+  <ul>
+    <li>Cloudy days and the rainy season, when panels make far less and a bigger battery
+    or a backup diesel generator is needed.</li>
+    <li>Demand that grows over the years as families buy more appliances.</li>
+    <li>Customers who cannot always pay, and the cost of collecting payments.</li>
+    <li>Storms. Mozambique is hit by cyclones that can damage panels and lines.</li>
+    <li>Whether families can afford the price at all. Many mini-grids charge less than
+    their cost and rely on bigger subsidies.</li>
+  </ul>
+</section>
+
+<p class="sim-disclaimer">This is a simplified model for exploring ideas, not a
+forecast. Real outcomes depend on many things it leaves out.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="footer-title heading">The Fixers Podcast</div>
+        <p>Fixers is a podcast about real people solving real problems. Hosted by high schooler Amrita Kumar, each episode features entrepreneurs, inventors, and changemakers tackling challenges around the world—from cleaning up oceans to empowering farmers. With curiosity and a drive to understand how things actually get fixed, Amrita digs into what these fixers do, how they do it, and what we can learn from their work. Fixers is for anyone who believes the world&#39;s biggest problems are worth solving—and wants to know where to start.</p>
+      </div>
+      <ul class="footer-links">
+<li><a href="/episodes/">Episodes</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/cocoa/">Cocoa</a></li>      </ul>
+      <ul class="footer-links">
+<li><a href="/blog/">Blog</a></li><li><a href="/crossword/">Crossword</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/climaction/">Climaction</a></li><li><a href="/simulations/">Simulations</a></li>      </ul>
+      <ul class="footer-links social">
+        <li><a href="https://podcasts.apple.com/us/podcast/id1812252353?mt=2&amp;ls=1" rel="noopener" target="_blank">Apple Podcasts</a></li>
+        <li><a href="https://open.spotify.com/show/3FTwY0nTnInJuFoN2cigcM" rel="noopener" target="_blank">Spotify</a></li>
+      </ul>
+    </div>
+    <div class="copyright">
+      <span>&copy; 2026 The Fixers Podcast</span>
+      <a href="https://anchor.fm/s/103eea530/podcast/rss">RSS Feed</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/sim-mini-grid.js" defer></script></body>
+</html>

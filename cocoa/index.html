@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cocoa | The Fixers Podcast</title>
-<meta name="description" content="Fixers is a podcast about real people solving real problems. Hosted by high schooler Amrita Kumar, each episode features entrepreneurs, inventors, and changemakers tackling challenges around the world—from cleaning up oceans to empowering farmers. With curiosity and a drive to understand how things actually get fixed, Amrita digs into what these fixers do, how they do it, and what we can learn from their work. Fixers is for anyone who believes the world&#39;s biggest problems are worth solving—and wants to know where to start.">
+<title>Where Your Chocolate Money Goes | The Fixers Podcast</title>
+<meta name="description" content="An interactive model that splits the price of a chocolate bar among the farmer, exporters, processors, the brand, the store and taxes, comparing conventional trade, Fairtrade and direct trade. Based on The Fixers Podcast episode with Jeff Abella of MOKA Origins.">
 <link rel="canonical" href="https://www.thefixerspodcast.com/cocoa/">
 
 <meta property="og:site_name" content="The Fixers Podcast">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cocoa">
-<meta property="og:description" content="Fixers is a podcast about real people solving real problems. Hosted by high schooler Amrita Kumar, each episode features entrepreneurs, inventors, and changemakers tackling challenges around the world—from cleaning up oceans to empowering farmers. With curiosity and a drive to understand how things actually get fixed, Amrita digs into what these fixers do, how they do it, and what we can learn from their work. Fixers is for anyone who believes the world&#39;s biggest problems are worth solving—and wants to know where to start.">
+<meta property="og:title" content="Where Your Chocolate Money Goes">
+<meta property="og:description" content="An interactive model that splits the price of a chocolate bar among the farmer, exporters, processors, the brand, the store and taxes, comparing conventional trade, Fairtrade and direct trade. Based on The Fixers Podcast episode with Jeff Abella of MOKA Origins.">
 <meta property="og:url" content="https://www.thefixerspodcast.com/cocoa/">
 <meta property="og:image" content="https://www.thefixerspodcast.com/assets/img/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,8 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/yeseva-one-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/quattrocento-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/sims.css">
+<script src="/assets/js/sims.js" defer></script>
 <script type="application/ld+json">{&#34;@context&#34;: &#34;https://schema.org&#34;, &#34;@type&#34;: &#34;PodcastSeries&#34;, &#34;name&#34;: &#34;The Fixers Podcast&#34;, &#34;url&#34;: &#34;https://www.thefixerspodcast.com/&#34;, &#34;description&#34;: &#34;Fixers is a podcast about real people solving real problems. Hosted by high schooler Amrita Kumar, each episode features entrepreneurs, inventors, and changemakers tackling challenges around the world\u2014from cleaning up oceans to empowering farmers. With curiosity and a drive to understand how things actually get fixed, Amrita digs into what these fixers do, how they do it, and what we can learn from their work. Fixers is for anyone who believes the world&#39;s biggest problems are worth solving\u2014and wants to know where to start.&#34;, &#34;image&#34;: &#34;https://www.thefixerspodcast.com/assets/img/cover.jpg&#34;, &#34;webFeed&#34;: &#34;https://anchor.fm/s/103eea530/podcast/rss&#34;, &#34;author&#34;: {&#34;@type&#34;: &#34;Person&#34;, &#34;name&#34;: &#34;Amrita Kumar&#34;}}</script>
 </head>
 <body>
@@ -56,6 +58,9 @@
           <a href="/blog/" >Blog</a>
         </li>
         <li class="">
+          <a href="/simulations/" >Simulations</a>
+        </li>
+        <li class="">
           <a href="/crossword/" >Crossword</a>
         </li>
         <li class="">
@@ -89,12 +94,183 @@
 </header>
 
 <main id="main">
-<div class="container page-header">
-  <h1>Cocoa</h1>
-</div>
-<section class="section">
+<div class="container page-header sim-header">
+  <p class="sim-kicker"><a href="/simulations/">Simulations</a></p>
+  <h1>Where Your Chocolate Money Goes</h1>
+<p class="subtitle">How much of a chocolate bar&#39;s price reaches the farmer who grew the cacao?</p></div>
+<section class="section sim-page">
   <div class="container">
-    <div class="prose"></div>
+    <p class="sim-episode">Based on the episode
+<a href="/the-fight-for-fair-chocolate-with-jeff-abella-founder-of-moka-origins/">The Fight
+for Fair Chocolate with Jeff Abella, Founder of MOKA Origins</a>. Want to see what moves
+the world price of cocoa? Try the
+<a href="/blog/the-hidden-forces-behind-your-5-coffee-what-jeff-abella-taught-me-about-global-market-dynamics/">chocolate
+market simulator</a>.</p>
+
+<p class="sim-lead">When you buy a chocolate bar, your money is split many ways before
+any of it reaches the family that grew the cacao. How big is the farmer's slice, and how
+much do Fairtrade and direct trade change it?</p>
+
+<div class="sim">
+  <form class="sim-controls" aria-label="Model inputs" onsubmit="return false">
+    <div class="sim-presets">
+      <button type="button" class="btn btn--ghost" data-preset='{"price": 3, "farmShare": 7, "premium": 50, "cocoaPct": 70}'>Supermarket dark bar</button>
+      <button type="button" class="btn btn--ghost" data-preset='{"price": 2, "farmShare": 7, "premium": 50, "cocoaPct": 35}'>Milk chocolate</button>
+      <button type="button" class="btn btn--ghost" data-preset='{"price": 8, "farmShare": 7, "premium": 100, "cocoaPct": 70}'>Craft bar</button>
+    </div>
+
+    <div class="sim-group">
+      <h3>The bar</h3>
+      <label class="sim-control">
+        <span class="sim-control-label">Price of a 100 g bar <output data-for="price"></output></span>
+        <input type="range" name="price" min="1" max="12" step="0.5" value="3" data-prefix="$" data-decimals="2">
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Cocoa in the bar <output data-for="cocoaPct"></output></span>
+        <input type="range" name="cocoaPct" min="30" max="90" step="5" value="70" data-suffix="%">
+        <span class="sim-control-hint">Milk chocolate is often 30–40% cocoa; dark chocolate 70% or more.</span>
+      </label>
+    </div>
+
+    <div class="sim-group">
+      <h3>The trade</h3>
+      <label class="sim-control">
+        <span class="sim-control-label">Farmer's share in conventional trade <output data-for="farmShare"></output></span>
+        <input type="range" name="farmShare" min="3" max="20" step="1" value="7" data-suffix="% of price">
+        <span class="sim-control-hint">What the farmer is paid for the beans, as a share of the shelf price.</span>
+      </label>
+      <label class="sim-control">
+        <span class="sim-control-label">Direct-trade premium <output data-for="premium"></output></span>
+        <input type="range" name="premium" min="0" max="200" step="10" value="50" data-suffix="% above conventional">
+        <span class="sim-control-hint">Extra a direct-trade brand pays the farmer co-op for good beans.</span>
+      </label>
+    </div>
+
+    <div class="sim-actions"><button type="button" class="btn btn--ghost sim-reset">Reset</button></div>
+  </form>
+
+  <div class="sim-output">
+    <div class="sim-stats">
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="conventional">–</span><span class="sim-stat-label">to the farmer, conventional</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="direct">–</span><span class="sim-stat-label">to the farmer, direct trade</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="farmgate">–</span><span class="sim-stat-label">farm price for the beans</span></div>
+      <div class="sim-stat"><span class="sim-stat-value" data-stat="income">–</span><span class="sim-stat-label">per person per day, conventional</span></div>
+    </div>
+
+    <p class="sim-takeaway" data-takeaway aria-live="polite"></p>
+
+    <figure class="sim-chart" id="chart-main">
+      <figcaption>Who gets what from one bar</figcaption>
+      <p class="sim-chart-note">The farmer is the bottom slice of each bar.</p>
+    </figure>
+
+    <figure class="sim-chart" id="chart-income">
+      <figcaption>Cocoa income per person in a typical farm family</figcaption>
+      <p class="sim-chart-note">If all their beans were sold on these terms. Before farming costs.</p>
+    </figure>
+  </div>
+</div>
+
+<section class="sim-background">
+  <h2>The problem</h2>
+  <p>Most of the world's cacao is grown on small family farms in tropical countries,
+  especially in West Africa, while most chocolate is eaten in wealthier countries. In
+  between, beans pass through local buyers, exporters, grinders, chocolate makers, brands
+  and stores. Each takes a cut, and the farmer, at the start of the chain, gets the
+  smallest slice. Many cocoa farmers have historically earned less than a dollar a day.</p>
+  <ul class="sim-figures">
+    <li><strong>60%+</strong> of the world's cocoa comes from just two countries, Côte d'Ivoire and Ghana (<a href="https://salatainstitute.harvard.edu/wp-content/uploads/2025/10/Cocoa_Workshop_White_Paper_October_2025.pdf">Harvard Salata Institute</a>)</li>
+    <li><strong>11%</strong> of a dark chocolate bar's price reaches cocoa farmers, while brands and stores take 70% (<a href="https://lebasic.com/v2/content/uploads/2020/06/Chaine-de-valeur-cacao-France_Resume-executif_UK.pdf">FAO and BASIC</a>)</li>
+    <li><strong>73–90%</strong> of cocoa-farming households studied in those two countries earn less than a living income (<a href="https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2021.732831/pdf">van Vliet et al., 2021</a>)</li>
+  </ul>
+  <p>The problem is hard because farmers have little bargaining power. Cocoa is traded as
+  a commodity, a raw material where one farmer's beans are treated the same as anyone
+  else's, so prices are set far away on world markets. Farms are small, yields are low,
+  and most of the money is made later in the chain, in processing, branding and
+  selling. Certification labels such as Fairtrade guarantee a minimum price and a
+  premium, but on their own they change the farmer's slice only modestly.</p>
+  <p>Jeff Abella's company, <a href="https://mokaorigins.com/">MOKA Origins</a>, an
+  ethical chocolate and coffee company in Pennsylvania, works with farmer-owned
+  cooperatives in Cameroon and beyond to reshape the supply chain.
+  In the episode Jeff explains how closing the gap between the people who eat chocolate
+  and the people who grow it, and treating chocolate as a specialty food rather than a
+  commodity, lets more of the price flow back to farmers.</p>
+</section>
+
+<section class="sim-explainer">
+  <h2>How this model works</h2>
+  <p>The model splits the shelf price of one 100-gram bar into six slices. Sales tax and
+  the shares for local buyers and exporters and for processing come from a detailed study
+  of chocolate bars sold in France. The farmer's slice is set by the slider. Whatever is
+  left goes to the brand and the store, split evenly, as it roughly was in that study. The
+  three bars on the chart are three ways of trading the same bar at the same price:</p>
+  <ul>
+    <li><strong>Conventional:</strong> beans bought through the normal commodity chain.</li>
+    <li><strong>Fairtrade:</strong> the farmer gets about 10% more, the size of the
+    Fairtrade Premium compared with the Fairtrade minimum price.</li>
+    <li><strong>Direct trade:</strong> the brand pays the farmers' cooperative a premium,
+    and because the co-op handles collecting and exporting itself, the middle of the chain
+    takes half as much.</li>
+  </ul>
+  <p>It then works backward from the farmer's cents to a price per kilogram of beans,
+  and from that to the yearly income of a typical cocoa family.</p>
+
+  <h3>The math</h3>
+  <div class="sim-math">sales tax       = price × 5.5 ÷ 105.5
+farmer          = price × farmer's share  (× 1.10 Fairtrade, × (1 + premium) direct trade)
+buyers/exporters = price × 7%              (3.5% in direct trade)
+processing      = price × 7.5%
+brand = store   = (price − everything above) ÷ 2
+
+beans in a bar   = 100 g × cocoa % × 1.25
+farm price       = farmer's cents ÷ kg of beans in the bar
+income per person per day = farm price × 3.5 ha × 300 kg/ha ÷ 365 ÷ 6 people</div>
+  <p>Because the brand and store get "whatever is left," paying the farmer more in this
+  model comes out of their slice, not out of your pocket. In real life a company might
+  instead raise the price of the bar.</p>
+
+  <h3>Assumptions</h3>
+  <ul>
+    <li>Value shares come from the FAO and BASIC study of plain dark chocolate bars sold in
+    France in 2018: cocoa farmers 11%, collecting and exporting the beans 7.3%, grinding
+    5.8%, other ingredients 1.7%, and about 37% each for the chocolate maker and the store
+    (<a href="https://lebasic.com/v2/content/uploads/2020/06/Chaine-de-valeur-cacao-France_Resume-executif_UK.pdf">FAO and BASIC, 2020</a>).
+    For milk chocolate bars the farmers' share was 7.3%. The model starts at 7% for its
+    lower-priced bar.</li>
+    <li>Sales tax is 5.5%, the French rate on dark chocolate in that study. U.S. sales
+    taxes vary by state.</li>
+    <li>Fairtrade's minimum price for cocoa was set at $2,400 per tonne with a $240 per
+    tonne premium, about 10% on top
+    (<a href="https://www.foodnavigator.com/Article/2018/12/03/Fairtrade-to-increase-its-Minimum-Price-for-cocoa-and-farmers-Premium-payments">FoodNavigator, 2018</a>).
+    Fairtrade began reviewing these numbers in 2025. The premium is paid to the
+    cooperative for shared projects, not always straight to each farmer.</li>
+    <li>The direct-trade premium of 50% and the halving of the middle-chain share are rough
+    estimates. Direct-trade terms vary a lot from company to company.</li>
+    <li>A typical family farms about 3.5 hectares of cocoa, harvests about 300 kg of beans
+    per hectare and has six members, close to the medians found in surveys of Ghana and
+    Côte d'Ivoire
+    (<a href="https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2021.732831/pdf">van Vliet et al., 2021</a>).</li>
+    <li>It takes about 1.25 kg of dried beans to make 1 kg of cocoa in a bar, after shells
+    and moisture are removed (rough estimate).</li>
+  </ul>
+
+  <h3>What it leaves out</h3>
+  <ul>
+    <li>Farming costs such as tools, fertilizer and hired labor, so real take-home income
+    is lower than shown.</li>
+    <li>Other income: cocoa is about two-thirds of these families' income on average.</li>
+    <li>World cocoa prices, which swung to record highs in 2024 and change what farmers
+    are paid. The <a href="/blog/the-hidden-forces-behind-your-5-coffee-what-jeff-abella-taught-me-about-global-market-dynamics/">chocolate
+    market simulator</a> explores those forces.</li>
+    <li>Government-set farm prices in Côte d'Ivoire and Ghana, and the extra "living
+    income differential" those countries added in 2020.</li>
+    <li>Quality: specialty beans can earn more, and better farming can raise yields, both
+    of which raise income.</li>
+  </ul>
+</section>
+
+<p class="sim-disclaimer">This is a simplified model for exploring ideas, not a
+forecast. Real outcomes depend on many things it leaves out.</p>
   </div>
 </section>
 </main>
@@ -109,7 +285,7 @@
       <ul class="footer-links">
 <li><a href="/episodes/">Episodes</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/cocoa/">Cocoa</a></li>      </ul>
       <ul class="footer-links">
-<li><a href="/blog/">Blog</a></li><li><a href="/crossword/">Crossword</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/climaction/">Climaction</a></li>      </ul>
+<li><a href="/blog/">Blog</a></li><li><a href="/crossword/">Crossword</a></li><li><a href="/reviews/">Reviews</a></li><li><a href="/climaction/">Climaction</a></li><li><a href="/simulations/">Simulations</a></li>      </ul>
       <ul class="footer-links social">
         <li><a href="https://podcasts.apple.com/us/podcast/id1812252353?mt=2&amp;ls=1" rel="noopener" target="_blank">Apple Podcasts</a></li>
         <li><a href="https://open.spotify.com/show/3FTwY0nTnInJuFoN2cigcM" rel="noopener" target="_blank">Spotify</a></li>
@@ -123,5 +299,5 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
-</body>
+<script src="/assets/js/sim-chocolate-value-chain.js" defer></script></body>
 </html>
