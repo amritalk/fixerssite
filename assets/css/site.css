@@ -187,8 +187,8 @@ p { margin: 0 0 1rem; }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .nav-toggle span { display: block; width: 24px; height: 2px; margin: 5px 0; background: var(--text-color); }
 
-/* Eight menu items need ~1,020px; below that, use the menu button. */
-@media (max-width: 1020px) {
+/* Seven menu items need ~960px; below that, use the menu button. */
+@media (max-width: 960px) {
   .nav-toggle { display: block; order: 3; }
   .site-nav { display: none; flex-basis: 100%; order: 4; }
   .site-nav.is-open { display: block; }
