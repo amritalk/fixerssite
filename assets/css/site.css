@@ -165,6 +165,7 @@ p { margin: 0 0 1rem; }
   text-decoration: none; text-transform: capitalize; white-space: nowrap;
 }
 .site-nav a[aria-current="page"] { color: var(--accent-3-color); }
+@media (max-width: 1100px) { .site-nav > ul > li > a { padding-left: 8px; padding-right: 8px; } }
 .has-dropdown { position: relative; }
 .dropdown {
   position: absolute; top: 100%; left: 0; z-index: 30;
