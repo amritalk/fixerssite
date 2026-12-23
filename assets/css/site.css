@@ -447,3 +447,5 @@ p { margin: 0 0 1rem; }
   background: rgba(240, 112, 66, 0.12);
   border-color: var(--accent-3-color);
 }
+.learn-more { margin-top: 32px; }
+.learn-more ul { padding-left: 1.2em; }
