@@ -1,8 +1,23 @@
 
         // Global variables
         let canvas, ctx;
-        let baselinePrice = 4.50;
-        let currentPrice = baselinePrice;
+
+        // The two lines on the chart: price per pound at a quantity (thousands of tons).
+        function supplyPrice(quantity, supplyMultiplier) {
+            return (1.5 + quantity * 0.03) / supplyMultiplier;
+        }
+
+        function demandPrice(quantity, demandMultiplier) {
+            return (7.5 - quantity * 0.03) * demandMultiplier;
+        }
+
+        // The market settles where the lines cross.
+        function equilibrium(demandMultiplier, supplyMultiplier) {
+            const crossing = (7.5 * demandMultiplier - 1.5 / supplyMultiplier) /
+                             (0.03 * (demandMultiplier + 1 / supplyMultiplier));
+            const quantity = Math.max(0, crossing);
+            return { quantity: quantity, price: supplyPrice(quantity, supplyMultiplier) };
+        }
 
         // Initialize the application
         function init() {
@@ -73,16 +88,16 @@
             const fairTradeEffect = factors.fairTrade;
 
             // Calculate equilibrium price
-            currentPrice = baselinePrice * (demandMultiplier * fairTradeEffect / supplyMultiplier);
+            const market = equilibrium(demandMultiplier * fairTradeEffect, supplyMultiplier);
             
             // Update price display
-            document.getElementById('priceDisplay').textContent = '$' + currentPrice.toFixed(2);
+            document.getElementById('priceDisplay').textContent = '$' + market.price.toFixed(2);
 
             // Draw the chart
-            drawChart(demandMultiplier * fairTradeEffect, supplyMultiplier);
+            drawChart(demandMultiplier * fairTradeEffect, supplyMultiplier, market);
         }
 
-        function drawChart(demandMultiplier, supplyMultiplier) {
+        function drawChart(demandMultiplier, supplyMultiplier, market) {
             const width = canvas.width / window.devicePixelRatio;
             const height = canvas.height / window.devicePixelRatio;
             
@@ -148,7 +163,7 @@
             ctx.beginPath();
             for (let i = 0; i <= points; i++) {
                 const quantity = (i / points) * maxQuantity;
-                const price = (2 + quantity * 0.03) / supplyMultiplier;
+                const price = supplyPrice(quantity, supplyMultiplier);
                 const x = margin + (quantity / maxQuantity) * chartWidth;
                 const y = height - margin - (price / 10) * chartHeight;
                 
@@ -163,7 +178,7 @@
             ctx.beginPath();
             for (let i = 0; i <= points; i++) {
                 const quantity = (i / points) * maxQuantity;
-                const price = (8 - quantity * 0.03) * demandMultiplier;
+                const price = demandPrice(quantity, demandMultiplier);
                 const x = margin + (quantity / maxQuantity) * chartWidth;
                 const y = height - margin - (price / 10) * chartHeight;
                 
@@ -173,8 +188,8 @@
             ctx.stroke();
 
             // Find and mark equilibrium point
-            const eqQuantity = 100;
-            const eqPrice = currentPrice;
+            const eqQuantity = market.quantity;
+            const eqPrice = market.price;
             const eqX = margin + (eqQuantity / maxQuantity) * chartWidth;
             const eqY = height - margin - (eqPrice / 10) * chartHeight;
 
@@ -258,5 +273,9 @@
         }
 
         // Initialize when page loads
-        window.addEventListener('load', init);
+        if (typeof module === 'object' && module.exports) {
+            module.exports = { equilibrium, demandPrice, supplyPrice };
+        } else {
+            window.addEventListener('load', init);
+        }
     

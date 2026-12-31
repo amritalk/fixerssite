@@ -45,9 +45,11 @@
     });
     var chosen = COOKERS[inputs.cooker] ? inputs.cooker : 'panel';
 
+    // A pot that never gets hot enough to cook replaces no wood fire.
+    var sunShare = reach90[chosen] === null ? 0 : inputs.sunShare;
     var woodWithout = inputs.households * inputs.woodPerDay * 365 / 1000;   // tonnes a year
-    var woodSavedTonnes = inputs.households * inputs.woodPerDay * inputs.sunnyDays * inputs.sunShare / 100 / 1000;
-    var savedKgPerHouseholdWeek = inputs.woodPerDay * 7 * (inputs.sunnyDays / 365) * inputs.sunShare / 100;
+    var woodSavedTonnes = inputs.households * inputs.woodPerDay * inputs.sunnyDays * sunShare / 100 / 1000;
+    var savedKgPerHouseholdWeek = inputs.woodPerDay * 7 * (inputs.sunnyDays / 365) * sunShare / 100;
     var tripsSavedPerWeek = savedKgPerHouseholdWeek / KG_PER_TRIP;
 
     return {
@@ -98,7 +100,7 @@
       ? 'In this weak sun the ' + r.cookerName.toLowerCase() + ' tops out at ' + Sims.fmt(r.maxTemp) + ' °C, too cool to make water safe.'
       : 'The ' + r.cookerName.toLowerCase() + ' makes ' + Sims.fmt(v.liters, { decimals: 1 }) + ' liters of water safe to drink in ' + mins(r.minutesTo65) +
         (r.minutesTo90 === null ? ', but never gets hot enough to simmer a meal.' : ' and reaches cooking heat in ' + mins(r.minutesTo90) + '.');
-    var wood = v.sunShare > 0
+    var wood = r.minutesTo90 === null ? ' Without cooking heat, it saves no firewood.' : v.sunShare > 0
       ? ' Across ' + Sims.fmt(v.households) + ' households, cooking ' + v.sunShare + '% of meals with the sun saves ' +
         Sims.fmt(r.woodSavedTonnes) + ' tonnes of firewood a year, about ' + Sims.fmt(r.hoursSavedPerWeek, { decimals: 1 }) + ' hours of wood-gathering per family each week.'
       : '';
